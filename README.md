@@ -69,6 +69,7 @@ flowchart TD
     Resume --> DB
     Interview --> DB
     Roadmap --> DB
+    Billing -->DB
 
     Gateway -.-> Redis[("Redis")]
     Auth -.-> Redis
