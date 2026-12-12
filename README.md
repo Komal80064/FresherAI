@@ -4,7 +4,7 @@ FresherAI is an AI-powered career preparation platform designed to help students
 
 ## 🌐 Live Demo
 
-**Frontend:** https://d1ft4y6n9f4v6f.cloudfront.net/
+**Frontend:** https://fresher-ai-rosy.vercel.app
 
 ## ✨ Features
 
@@ -59,7 +59,40 @@ FresherAI follows a microservices-based architecture.
 - **Roadmap Service:** Generates personalized career roadmaps and learning resources.
 - **Billing Service:** Handles billing-related operations.
 
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    Client["React Frontend (Vercel)"] --> Gateway["API Gateway"]
+
+    Gateway --> Auth["Auth Service"]
+    Gateway --> Resume["Resume Service"]
+    Gateway --> Interview["Interview Service"]
+    Gateway --> Roadmap["Roadmap Service"]
+    Gateway --> Billing["Billing Service"]
+
+    Auth --> DB[("MongoDB")]
+    Resume --> DB
+    Interview --> DB
+    Roadmap --> DB
+
+    Gateway -.-> Redis[("Redis")]
+    Auth -.-> Redis
+
+    Resume --> AI["LangChain + LangGraph\nGroq API (GPT-OSS-120B)"]
+    Interview --> AI
+    Roadmap --> AI
+    Roadmap --> YT["YouTube Data API"]
+```
+
 ## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js (v18+)
+- MongoDB (local or Atlas)
+- Redis (local or cloud)
+- Groq API key and YouTube Data API key
 
 ### 1. Clone the repository
 
@@ -70,31 +103,50 @@ cd FresherAI
 
 ### 2. Install dependencies
 
-Install dependencies in the frontend and each backend service directory.
-
 ```bash
-npm install
+cd frontend && npm install && cd ..
+cd gateway && npm install && cd ..
+cd auth-service && npm install && cd ..
+cd resume-service && npm install && cd ..
+cd interview-service && npm install && cd ..
+cd roadmap-service && npm install && cd ..
+cd billing-service && npm install && cd ..
 ```
 
 ### 3. Configure environment variables
 
-Create `.env` files according to the requirements of each service.
+In each service folder, copy `.env.example` to `.env` and fill in your own values:
 
-Add the required configuration:
+```bash
+cp .env.example .env
+```
 
-- MongoDB connection string
-- Redis connection details
-- JWT secret
-- Groq API key
-- YouTube API key
-- Firebase service account credentials
-- Other service-specific environment variables
+| Variable | Used by | Description |
+|----------|---------|-------------|
+| `MONGO_URI` | All backend services | MongoDB connection string |
+| `REDIS_URL` | Gateway / Auth | Redis connection details |
+| `JWT_SECRET` | Auth, Gateway | Secret for signing tokens |
+| `GROQ_API_KEY` | Resume, Interview, Roadmap | Groq API key |
+| `YOUTUBE_API_KEY` | Roadmap | YouTube Data API key |
+| `FIREBASE_*` | Auth | Firebase service account credentials |
 
-**Never commit actual API keys, passwords, private keys, or `.env` files to GitHub.**
+> ⚠️ Never commit `.env` files or real keys to GitHub.
 
 ### 4. Run the application
 
-Start the backend services and frontend according to their individual configurations.
+Start each service in a separate terminal:
+
+| Service | Folder | Port | Command |
+|---------|--------|------|---------|
+| Gateway | `gateway` | 5000 | `npm run dev` |
+| Auth | `auth-service` | 5001 | `npm run dev` |
+| Resume | `resume-service` | 5002 | `npm run dev` |
+| Interview | `interview-service` | 5003 | `npm run dev` |
+| Roadmap | `roadmap-service` | 5004 | `npm run dev` |
+| Billing | `billing-service` | 5005 | `npm run dev` |
+| Frontend | `frontend` | 5173 | `npm run dev` |
+
+Then open `http://localhost:5173` in your browser.
 
 ## 🔐 Security
 
