@@ -41,12 +41,6 @@ FresherAI is an AI-powered career preparation platform designed to help students
 - GPT-OSS-120B
 - YouTube Data API
 
-### Deployment & DevOps
-- AWS CloudFront
-- AWS Application Load Balancer
-- AWS ECR
-- Docker
-- Docker Compose
 
 ## 🏗️ Architecture
 
@@ -78,6 +72,9 @@ flowchart TD
 
     Gateway -.-> Redis[("Redis")]
     Auth -.-> Redis
+    Interview -.-> Redis
+    Roadmap -.-> Redis
+    Resume  -.-> Redis
 
     Resume --> AI["LangChain + LangGraph\nGroq API (GPT-OSS-120B)"]
     Interview --> AI
