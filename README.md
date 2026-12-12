@@ -6,6 +6,16 @@ FresherAI is an AI-powered career preparation platform designed to help students
 
 **Frontend:** https://fresher-ai-rosy.vercel.app
 
+## 📸 Screenshots
+
+| Dashboard | AI Mock Interview |
+|-----------|-------------------|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Interview](docs/screenshots/interview.png) |
+
+| Resume Scorer | Career Roadmap |
+|---------------|----------------|
+| ![Resume Scorer](docs/screenshots/resume-scorer.png) | ![Roadmap](docs/screenshots/roadmap.png) |
+
 ## ✨ Features
 
 - **AI Mock Interviews:** Practice Technical and HR interviews with AI-generated questions and feedback.
