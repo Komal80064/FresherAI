@@ -41,6 +41,9 @@ FresherAI is an AI-powered career preparation platform designed to help students
 - GPT-OSS-120B
 - YouTube Data API
 
+### Payments
+- Razorpay (Test Mode)
+
 
 ## 🏗️ Architecture
 
@@ -51,7 +54,7 @@ FresherAI follows a microservices-based architecture.
 - **Resume Service:** Handles resume-related operations and scoring.
 - **Interview Service:** Manages AI-powered mock interviews and feedback.
 - **Roadmap Service:** Generates personalized career roadmaps and learning resources.
-- **Billing Service:** Handles billing-related operations.
+- **Billing Service:** Handles payments and billing using Razorpay, currently running in **test mode** (no real transactions).
 
 ### Architecture Diagram
 
@@ -127,6 +130,8 @@ cp .env.example .env
 | `GROQ_API_KEY` | Resume, Interview, Roadmap | Groq API key |
 | `YOUTUBE_API_KEY` | Roadmap | YouTube Data API key |
 | `FIREBASE_*` | Auth | Firebase service account credentials |
+| `RAZORPAY_KEY_ID` | Billing | Razorpay test mode key ID |
+| `RAZORPAY_KEY_SECRET` | Billing | Razorpay test mode key secret |
 
 > ⚠️ Never commit `.env` files or real keys to GitHub.
 
