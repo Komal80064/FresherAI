@@ -67,7 +67,7 @@ const Home = ({ setUser }) => {
             transition={{ duration: 0.55, delay: 0.2 }}
             className="text-black/45 text-sm leading-relaxed max-w-md mx-auto mb-6 [text-shadow:0_2px_10px_rgba(0,0,0,0.06)]"
           >
-            Fresher.AI is an innovative AI_powered intervie preparation platform
+            Fresher.AI is an innovative AI-Powered Interview preparation platform
             designed to help job seekers excel in their interviews.
           </motion.p>
           <motion.div
@@ -115,12 +115,12 @@ const Home = ({ setUser }) => {
             </div>
 
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tighttext-[#0A0A0A] [text-shadow:0_4px_20px_rgba(0,0,0,0.1)]">
-              Spcialized Agents For
+              Specialized Agents For
               <span className="block text-black/30">Every Interview Stage</span>
             </h2>
 
             <p className="text-black/40 text-sm max-w-2xl mx-auto mt-4 leading-relaxed">
-              Fresher.AI combine multiple AI agents that work together to help
+              Fresher.AI combines multiple AI agents that work together to help
               you build your resume, practice interviews, receive detailed
               feedback, and follow a personalized roadmap to land your dream
               job.
