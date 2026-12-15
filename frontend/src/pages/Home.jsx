@@ -155,7 +155,7 @@ const Home = ({ setUser }) => {
                  initial={{opacity:0, y:24}}
                  whileInView={{opacity:1, y:0}}
                  viewport={{once:true}}
-                 transition={{duration: 0.45, delay: i * 0.8}}
+                 transition={{duration: 0.45, delay: i * 0.4}}
                  whileHover={{y:-10, scale:1.02}}
                  className="group relative overflow-hidden bg-[#0A0A0A]/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-5 shadow-[0_8px_32px_rgba(0,0,0,0.25)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.4)] hover:border-white/20 transition-all">
                   <div className="absolute inset-0 bg-linear-to-br from-white/8 via-transparent to-transparent pointer-events-none"/>
