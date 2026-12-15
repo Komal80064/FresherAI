@@ -30,12 +30,17 @@ const App = () => {
   }, []);
 
   useEffect(() => {
+    if(!user) return;
     const getResumedata = async () => {
-      const result = await getResume();
-      dispatch(setResume(result?.data));
+      try{
+        const result = await getResume();
+        dispatch(setResume(result?.data));
+      }catch(error){
+        console.log(error);
+      }
     };
     getResumedata();
-  }, []);
+  }, [user, dispatch]);
 
   if (loading) {
     return (
