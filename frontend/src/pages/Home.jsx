@@ -120,7 +120,7 @@ const Home = ({ setUser }) => {
             </h2>
 
             <p className="text-black/40 text-sm max-w-2xl mx-auto mt-4 leading-relaxed">
-              Fresher.AI combines multiple AI agents that work together to help
+              FresherAI combines multiple AI agents that work together to help
               you build your resume, practice interviews, receive detailed
               feedback, and follow a personalized roadmap to land your dream
               job.

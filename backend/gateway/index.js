@@ -24,6 +24,19 @@ const PORT = process.env.PORT || 6000;
 app.get("/",(req,res)=>{
     res.send("Hello from gateway");
 })
+
+app.get("/health", async(req,res)=>{
+    const services = [
+        process.env.AUTH_SERVICE_URL,
+        process.env.RESUME_SERVICE_URL,
+        process.env.INTERVIEW_SERVICE_URL,
+        process.env.ROADMAP_SERVICE_URL,
+        process.env.BILLING_SERVICE_URL,
+    ];
+    await Promise.allSettled(services.map((url)=>fetch(url)));
+    res.json({status : "Ok"});
+});
+
 app.use("/api/auth", proxy(process.env.AUTH_SERVICE_URL))
 app.use("/api/resume",isAuth, proxyWithHeaders(process.env.RESUME_SERVICE_URL))
 app.use("/api/interview",isAuth, proxyWithHeaders(process.env.INTERVIEW_SERVICE_URL))
