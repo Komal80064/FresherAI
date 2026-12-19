@@ -82,15 +82,15 @@ flowchart TD
     Resume --> DB
     Interview --> DB
     Roadmap --> DB
-    Billing -->DB
+    Billing --> DB
 
     Gateway -.-> Redis[("Redis")]
     Auth -.-> Redis
     Interview -.-> Redis
     Roadmap -.-> Redis
-    Resume  -.-> Redis
+    Resume -.-> Redis
 
-    Resume --> AI["LangChain + LangGraph\nGroq API (GPT-OSS-120B)"]
+    Resume --> AI["LangChain + LangGraph<br/>Groq API (GPT-OSS-120B)"]
     Interview --> AI
     Roadmap --> AI
     Roadmap --> YT["YouTube Data API"]
