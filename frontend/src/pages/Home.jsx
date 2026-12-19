@@ -5,9 +5,19 @@ import LoginModel from "../components/LoginModel";
 import { useState } from "react";
 import dashboard from "../assets/image.png";
 import { FiBarChart2, FiFileText, FiMap, FiMic } from "react-icons/fi";
+import api from "../utils/axios";
 
 const Home = ({ setUser }) => {
   const [showLogin, setShowLogin] = useState(false);
+
+  const handleDemoAuth = async () => {
+      try {
+        const response = await api.post("/api/auth/demo");
+        setUser(response?.data.user);
+      } catch (error) {
+        console.log(error);
+      }
+    };
   return (
     <div className="min-h-screen overflow-x-hidden bg-white font-sans text-[#0A0A0A]">
       {/* Navbar */}
@@ -74,6 +84,7 @@ const Home = ({ setUser }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.28 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto"
           >
             <motion.button
               onClick={() => setShowLogin(true)}
@@ -86,6 +97,20 @@ const Home = ({ setUser }) => {
             >
               <span className="flex items-center gap-2 justify-center">
                 Get Started For Free <FaArrowRight />{" "}
+              </span>
+              <span className="absolute inset-0 bg-linear-to-br from-white/1 via-transparent to-transparent pointer-events-none rounded-lg" />
+            </motion.button>
+            <motion.button
+              onClick={() => handleDemoAuth()}
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0 0 36px rgba(0,0,0,0.18)",
+              }}
+              whileTap={{ scale: 0.97 }}
+              className="relative overflow-hidden bg-[#0A0A0A]/80 backdrop-blur-2xl text-white font-bold px-5 py-2.5 rounded-lg text-xs cursor-pointer border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)]transition-all hover:border-white/20"
+            >
+              <span className="flex items-center gap-2 justify-center">
+                Try Live Demo (No Signup) <FaArrowRight />{" "}
               </span>
               <span className="absolute inset-0 bg-linear-to-br from-white/1 via-transparent to-transparent pointer-events-none rounded-lg" />
             </motion.button>

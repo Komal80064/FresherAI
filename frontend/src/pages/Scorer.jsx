@@ -116,7 +116,6 @@ const Scorer = ({ user, setUser }) => {
 
       const response = await api.post("/api/resume/upload", formData);
       dispatch(setResume(response?.data?.data));
-      console.log(response.data);
       setLoading(false);
     } catch (error) {
       console.log(error);

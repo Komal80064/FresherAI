@@ -47,6 +47,45 @@ export const GoogleAuth = async (req, res) => {
   }
 };
 
+export const DemoAuth = async (req, res) => {
+  try {
+    const user = await User.findOne({ firebaseUid: "demo_user" });
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: "Demo user not found" });
+    }
+
+    user.interviewCoin = 500;
+    await user.save();
+
+    const sessionId = crypto.randomUUID();
+
+    await redis.set(
+      `session:${sessionId}`,
+      JSON.stringify({
+        userId: user._id,
+        name: user.name,
+        email: user.email,
+        interviewCoin: user.interviewCoin,
+      }),
+      "EX",
+      7 * 24 * 60 * 60
+    );
+
+    res.cookie("session", sessionId, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    return res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ success: false, message: "Demo auth error" });
+  }
+};
+
 export const logOut = async (req, res) => {
   try {
     const sessionId = req.cookies?.session;

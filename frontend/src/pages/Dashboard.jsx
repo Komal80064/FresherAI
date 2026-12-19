@@ -95,7 +95,7 @@ const Dashboard = ({ user, setUser }) => {
           </div>
         </div>
         <div className="h-px bg-black/8 mb-5 md:mb-6" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 md:gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3">
           <StatBox
             label="Total Interviews"
             value={stats?.totalInterview}

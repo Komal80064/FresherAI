@@ -40,7 +40,6 @@ const Roadmap = ({ user, setUser }) => {
     setHistoryLoading(true);
     try {
       const response = await api.get("/api/roadmap/all");
-      console.log(response.data);
       setHistory(response.data.data);
       setHistoryLoading(false);
     } catch (error) {
@@ -52,7 +51,6 @@ const Roadmap = ({ user, setUser }) => {
   const getRoadmapById = async (id) => {
     try {
       const response = await api.get(`/api/roadmap/${id}`);
-      console.log(response.data);
       setRoadmap(response.data.data);
     } catch (error) {
       console.log(error);
